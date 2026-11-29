@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download
 
-**[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.18/Anon-Multistream-0.6.0-beta.18-Setup-x64.exe)** · versão **0.6.0-beta.18** · aproximadamente **237 MB**.
+**[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.19/Anon-Multistream-0.6.0-beta.19-Setup-x64.exe)** · versão **0.6.0-beta.19** · aproximadamente **237 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.18) · [SHA-256 do instalador](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.18/SHA256SUMS-beta18.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.19) · [SHA-256 do instalador](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.19/SHA256SUMS-beta19.txt).
 
 Baixe o arquivo **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -30,16 +30,18 @@ Para migrar uma versão portátil antiga, marque a opção de importação no in
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da beta.18
+## Novidades da beta.19
 
-- Configurações de transmissão, chat/eventos e gravação reorganizadas.
-- Direcionamento de áudio, ajuste de fontes, canais do mixer, Audio Diagnostics e Master Protection com nova apresentação.
-- Cabeçalho e rodapé adaptados para monitores verticais e janelas menores.
-- Indicadores do rodapé selecionáveis individualmente em **Painéis → Métricas**.
-- Atalho Xbox controlado por Painéis, sem exigir uma fonte adicionada à cena.
-- Preferência da leitura de temperatura da CPU lembrada ao reabrir o Anon.
-- Chat sobre o jogo com pré-visualização, fonte, cores, borda, tamanho e posicionamento.
-- Mantidas as rotinas de importação com backup, atualização e preservação dos dados.
+- Menus e janelas de opções mais compactos, com proporções e espaçamentos uniformes.
+- Logo de fundo do chat removida; menu Xbox padronizado.
+- Cabeçalho unificado e novas telas de saúde das lives e opções auxiliares.
+- Extras Discord, Xbox, Likes, Views, Gravar e Clipar começam ocultos em instalações novas; ative em **Painéis**.
+- Eventos Anon e métricas de hardware também são opcionais. O rodapé básico mantém saúde, tempo de live, FPS e taxa de envio.
+- Preferências já salvas são preservadas.
+- Menos recálculos de layout no rodapé, sem interromper as leituras.
+- 968 verificações direcionadas da revisão passaram; migração com backup e preservação dos dados mantidas.
+
+A Audio Matrix/Fase 9 permanece em avaliação separada e não está incluída neste instalador.
 
 ### Temperatura da CPU
 
@@ -51,13 +53,13 @@ A leitura usa **Libre Hardware Monitor 0.9.6** em um processo isolado. O Anon co
 
 ## Xbox Remote Play experimental
 
-Adicione uma fonte Xbox para conectar seu console, jogar em uma janela separada e usar imagem e áudio nas cenas. O áudio pode ser direcionado a um canal do mixer. O modo Automático é recomendado; a janela de qualidade recebida mostra resolução, FPS, bitrate, perdas e decodificação quando disponíveis.
+Ative o botão Xbox em **Painéis** para conectar seu console, jogar em uma janela separada e usar imagem e áudio nas cenas. O áudio pode ser direcionado a um canal do mixer. O modo Automático é recomendado; a janela de qualidade recebida mostra resolução, FPS, bitrate, perdas e decodificação quando disponíveis.
 
 Esta integração não é oficial Microsoft. A qualidade depende do console e da rede; o acesso fora da rede local depende das condições da conexão.
 
 ## Gravação local
 
-O botão **Gravar** permite gravar horizontal, vertical ou ambos em arquivos MKV separados, sem iniciar uma live. Em **Configurações → Gravação**, escolha pasta, nome, encoder, qualidade e canais de áudio. Os modos disponíveis dependem do encoder.
+Ative **Gravar** em **Painéis** para exibir o botão. Ele permite gravar horizontal, vertical ou ambos em arquivos MKV separados, sem iniciar uma live. Em **Configurações → Gravação**, escolha pasta, nome, encoder, qualidade e canais de áudio. Os modos disponíveis dependem do encoder.
 
 ## Privacidade
 
