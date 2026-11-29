@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download
 
-**[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.17/Anon-Multistream-0.6.0-beta.17-Setup-x64.exe)** · versão **0.6.0-beta.17** · aproximadamente **237 MB**.
+**[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.18/Anon-Multistream-0.6.0-beta.18-Setup-x64.exe)** · versão **0.6.0-beta.18** · aproximadamente **237 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.17) · [SHA-256 do instalador](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.17/SHA256SUMS-beta17.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.18) · [SHA-256 do instalador](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.18/SHA256SUMS-beta18.txt).
 
 Baixe o arquivo **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -30,19 +30,22 @@ Para migrar uma versão portátil antiga, marque a opção de importação no in
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da beta.17
+## Novidades da beta.18
 
-- Menu rápido Xbox reorganizado com ícones, separadores e as ações de captura e áudio.
-- Configurações de Áudio com abas Canais, Dispositivos globais e Avançado no padrão visual roxo.
-- Temperatura de CPU/GPU e utilização do motor GPU de codificação no rodapé e no relatório, quando disponíveis.
-- Leitura direta opcional da temperatura de CPUs compatíveis, incluindo Ryzen.
-- Mantidas as correções de importação de dados e de contraste do instalador da beta.16.
+- Configurações de transmissão, chat/eventos e gravação reorganizadas.
+- Direcionamento de áudio, ajuste de fontes, canais do mixer, Audio Diagnostics e Master Protection com nova apresentação.
+- Cabeçalho e rodapé adaptados para monitores verticais e janelas menores.
+- Indicadores do rodapé selecionáveis individualmente em **Painéis → Métricas**.
+- Atalho Xbox controlado por Painéis, sem exigir uma fonte adicionada à cena.
+- Preferência da leitura de temperatura da CPU lembrada ao reabrir o Anon.
+- Chat sobre o jogo com pré-visualização, fonte, cores, borda, tamanho e posicionamento.
+- Mantidas as rotinas de importação com backup, atualização e preservação dos dados.
 
 ### Temperatura da CPU
 
 Abra **Configurações → Saúde das lives → Temperatura da CPU → Configurar sensores**. Instale o componente opcional **PawnIO 2.2.0** e clique em **Ativar leitura**, confirmando as solicitações do Windows.
 
-A leitura usa **Libre Hardware Monitor 0.9.6** em um processo isolado. O Anon continua com privilégios normais. O driver não é instalado automaticamente; é necessário ativar o leitor novamente ao reabrir o Anon. Sensores sem suporte ou sem leitura válida aparecem como **N/D**, nunca como zero.
+A leitura usa **Libre Hardware Monitor 0.9.6** em um processo isolado. O Anon continua com privilégios normais. O driver não é instalado automaticamente. A preferência fica salva em **Painéis → Métricas → Temperatura da CPU**: quando habilitada e com o PawnIO instalado, a leitura volta ao abrir o Anon. O Windows ainda pode pedir autorização. Sensores sem suporte ou sem leitura válida aparecem como **N/D**, nunca como zero.
 
 “Enc Anon” indica o uso do motor identificado pelo driver como VideoEncode do processo nativo; não mede watts nem inclui o jogo ou FFmpeg. Quando o driver só expõe vídeo combinado, esse dado não é apresentado como encoder exclusivo.
 
