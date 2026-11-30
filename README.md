@@ -4,7 +4,17 @@ Estúdio para Windows x64 com transmissão e gravação horizontal e vertical, M
 
 Este repositório distribui o aplicativo. O desenvolvimento é mantido em repositório privado.
 
-## Download
+## Candidata RC3 para testes
+
+**[Baixar Anon Studio Audio RC3 para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-rc.3/Anon-Multistream-0.6.0-rc.3-Setup-x64.exe)** · aproximadamente **249 MB**.
+
+[Notas e limitações da RC3](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-rc.3) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-rc.3/SHA256SUMS-rc3.txt).
+
+Esta candidata inclui o **Anon Audio Recorder** em Configurações → Áudio → Avançado, ajustes na renovação da Twitch, logo original, navegação dos participantes do Discord e indicação de vídeo combinado quando o driver não separa o encoder. Ainda não é uma atualização estável: o instalador usa pasta e atalho próprios e preserva a beta.19. Feche outras versões antes de testar; importar dados é opcional e cria backup.
+
+Para evitar áudio de jogo duplicado, mantenha apenas uma captura. Com **Áudio do PC** ativo, desligue **Capturar áudio** na fonte do jogo. O envio continua pelo mixer do Anon. Escuta pós-mixer do jogo em saída isolada ainda não está implementada. Estalos do dispositivo físico e aparência do widget real continuam em validação.
+
+## Download estável
 
 **[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.19/Anon-Multistream-0.6.0-beta.19-Setup-x64.exe)** · versão **0.6.0-beta.19** · aproximadamente **237 MB**.
 
