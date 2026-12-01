@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download estável
 
-**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.1/Anon-Multistream-0.6.1-Setup-x64.exe)** · versão **0.6.1** · aproximadamente **278 MB**.
+**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.2/Anon-Multistream-0.6.2-Setup-x64.exe)** · versão **0.6.2** · aproximadamente **278 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.1) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.1/SHA256SUMS-0.6.1.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.2) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.2/SHA256SUMS-0.6.2.txt).
 
 Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -30,7 +30,14 @@ Para migrar uma versão portátil antiga, marque a opção de importação no in
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da 0.6.1
+## Novidades da 0.6.2
+
+- Filtros de leitura e bots/usuários na área de TTS, sempre expostos, sem submenu.
+- Horário, plataforma e avatar configuráveis nos painéis de chat e eventos.
+- Renderizador original de eventos restaurado, sem a alteração extra de avatar. O painel vazio relatado ainda requer conferência visual no ambiente afetado.
+- Sintaxe, preferências compartilhadas e recebimento de evento sintético verificados; dados preservados no teste isolado do instalador.
+
+### Ajustes da 0.6.1
 
 - Botão Gerenciar redundante removido; engrenagens e menu de três pontos preservados.
 - Botão Fechar nas demais páginas de configurações.
