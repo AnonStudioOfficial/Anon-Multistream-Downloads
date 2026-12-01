@@ -4,23 +4,13 @@ Estúdio para Windows x64 com transmissão e gravação horizontal e vertical, M
 
 Este repositório distribui o aplicativo. O desenvolvimento é mantido em repositório privado.
 
-## Candidata RC3 para testes
-
-**[Baixar Anon Studio Audio RC3 para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-rc.3/Anon-Multistream-0.6.0-rc.3-Setup-x64.exe)** · aproximadamente **249 MB**.
-
-[Notas e limitações da RC3](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-rc.3) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-rc.3/SHA256SUMS-rc3.txt).
-
-Esta candidata inclui o **Anon Audio Recorder** em Configurações → Áudio → Avançado, ajustes na renovação da Twitch, logo original, navegação dos participantes do Discord e indicação de vídeo combinado quando o driver não separa o encoder. Ainda não é uma atualização estável: o instalador usa pasta e atalho próprios e preserva a beta.19. Feche outras versões antes de testar; importar dados é opcional e cria backup.
-
-Para evitar áudio de jogo duplicado, mantenha apenas uma captura. Com **Áudio do PC** ativo, desligue **Capturar áudio** na fonte do jogo. O envio continua pelo mixer do Anon. Escuta pós-mixer do jogo em saída isolada ainda não está implementada. Estalos do dispositivo físico e aparência do widget real continuam em validação.
-
 ## Download estável
 
-**[Baixar o instalador do Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.19/Anon-Multistream-0.6.0-beta.19-Setup-x64.exe)** · versão **0.6.0-beta.19** · aproximadamente **237 MB**.
+**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0/Anon-Multistream-0.6.0-Setup-x64.exe)** · versão **0.6.0** · aproximadamente **290 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.19) · [SHA-256 do instalador](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0-beta.19/SHA256SUMS-beta19.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0/SHA256SUMS-0.6.0.txt).
 
-Baixe o arquivo **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
+Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
 ## Instalar
 
@@ -30,7 +20,7 @@ Baixe o arquivo **Setup-x64.exe**. Os arquivos automáticos “Source code” n�
 
 Requer Windows 10/11 x64 e Microsoft Edge WebView2 Runtime. O instalador oferece o runtime oficial quando necessário; essa etapa pode exigir internet. O instalador do Anon ainda não possui certificado de assinatura digital próprio.
 
-Esta é uma versão **Beta**: teste vídeo, áudio e conexões antes da live.
+Teste seus dispositivos e conexões antes da live.
 
 ## Atualizar preservando contas e cenas
 
@@ -40,18 +30,23 @@ Para migrar uma versão portátil antiga, marque a opção de importação no in
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da beta.19
+## Novidades da 0.6.0
 
-- Menus e janelas de opções mais compactos, com proporções e espaçamentos uniformes.
-- Logo de fundo do chat removida; menu Xbox padronizado.
-- Cabeçalho unificado e novas telas de saúde das lives e opções auxiliares.
-- Extras Discord, Xbox, Likes, Views, Gravar e Clipar começam ocultos em instalações novas; ative em **Painéis**.
-- Eventos Anon e métricas de hardware também são opcionais. O rodapé básico mantém saúde, tempo de live, FPS e taxa de envio.
-- Preferências já salvas são preservadas.
-- Menos recálculos de layout no rodapé, sem interromper as leituras.
-- 968 verificações direcionadas da revisão passaram; migração com backup e preservação dos dados mantidas.
+- Consolida a RC3 e as correções validadas em uso.
+- Mixers compactos, cores por canal, mute e escuta A/B; logo original preservada.
+- Janelas respeitam o monitor de origem, inclusive vertical.
+- Perfil de voz, Voice AI e Manual abrem caminhos separados. Gaming e Ambiente ruidoso usam RNNoise; Personalizado preserva seus ajustes.
+- Anon Audio Recorder em **Configurações → Áudio → Avançado**. DeepFilterNet3 permanece experimental e opcional.
+- Comando local **salvar clipe** funciona com o jogo em foco. Ative o buffer e a opção de voz. O comando isolado “clipar” não é suportado pelo modelo. Reconhecimento local, sem envio da fala.
+- Teste de destino individual em **Configurações → Transmissão → ⋮ → Testar somente este destino**. Trata-se de transmissão real; ao parar, a seleção normal retorna.
+- Extras do painel começam desativados em instalações novas; preferências existentes são preservadas.
+- 113 testes passaram; instalador validado com migração, backup, atualização e desinstalação preservando dados em ambiente isolado.
 
-A Audio Matrix/Fase 9 permanece em avaliação separada e não está incluída neste instalador.
+Para separar o jogo do restante do computador, use o áudio da fonte capturada no canal JOGO e evite capturar o mesmo som novamente pelo Áudio do PC. TTS e notificações têm envio e escuta independentes nas propriedades.
+
+Gravações acompanham os 30 ou 60 FPS do motor; 120 FPS não foi adicionado. Redução de ruído pode deixar passar teclado e impactos durante a fala. O atraso da escuta local depende do dispositivo e do caminho de áudio. Melhorias dos filtros e compartilhamento de tela ficam para próximas revisões.
+
+[Beta.19 anterior](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-beta.19) · [RC3 histórica](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0-rc.3).
 
 ### Temperatura da CPU
 
