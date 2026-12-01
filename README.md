@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download estável
 
-**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0/Anon-Multistream-0.6.0-Setup-x64.exe)** · versão **0.6.0** · aproximadamente **290 MB**.
+**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.1/Anon-Multistream-0.6.1-Setup-x64.exe)** · versão **0.6.1** · aproximadamente **278 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.0) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.0/SHA256SUMS-0.6.0.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.1) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.1/SHA256SUMS-0.6.1.txt).
 
 Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -30,13 +30,21 @@ Para migrar uma versão portátil antiga, marque a opção de importação no in
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da 0.6.0
+## Novidades da 0.6.1
+
+- Botão Gerenciar redundante removido; engrenagens e menu de três pontos preservados.
+- Botão Fechar nas demais páginas de configurações.
+- Selo Gravação local removido quando parado; indicador REC preservado.
+- Rodapé sem tooltip e diagnóstico apenas pelo seu atalho.
+- DeepFilterNet3, Adaptive e Audio Matrix retirados da interface pública e bloqueados, inclusive com flags antigas; sem artefatos neurais no instalador.
+
+### Recursos consolidados da 0.6.0
 
 - Consolida a RC3 e as correções validadas em uso.
 - Mixers compactos, cores por canal, mute e escuta A/B; logo original preservada.
 - Janelas respeitam o monitor de origem, inclusive vertical.
 - Perfil de voz, Voice AI e Manual abrem caminhos separados. Gaming e Ambiente ruidoso usam RNNoise; Personalizado preserva seus ajustes.
-- Anon Audio Recorder em **Configurações → Áudio → Avançado**. DeepFilterNet3 permanece experimental e opcional.
+- Anon Audio Recorder em **Configurações → Áudio → Avançado**. Recursos experimentais de áudio ficam restritos à cópia separada de testes.
 - Comando local **salvar clipe** funciona com o jogo em foco. Ative o buffer e a opção de voz. O comando isolado “clipar” não é suportado pelo modelo. Reconhecimento local, sem envio da fala.
 - Teste de destino individual em **Configurações → Transmissão → ⋮ → Testar somente este destino**. Trata-se de transmissão real; ao parar, a seleção normal retorna.
 - Extras do painel começam desativados em instalações novas; preferências existentes são preservadas.
