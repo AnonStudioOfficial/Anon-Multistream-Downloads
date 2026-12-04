@@ -11,4 +11,4 @@ Crie os webhooks em cada canal do Discord com uma conta autorizada. Guarde as UR
 
 Os avisos não mencionam `@everyone`. O texto de Multichat deixa claro que a versão é do componente integrado ao Multistream. Versões independentes do Multichat precisam de seu próprio fluxo de release.
 
-A publicação da 0.6.3 ocorreu antes da inclusão deste workflow. Ela não foi anunciada automaticamente. O envio inicial depende do acesso ao Discord; o workflow vale para próximas releases após a configuração dos secrets.
+A publicação da 0.6.3 ocorreu antes da inclusão deste workflow. Os avisos iniciais foram publicados manualmente nos dois canais. Os dois webhooks e secrets foram configurados em 04/12/2026. Nas próximas releases, o workflow confirma servidor e canal antes de publicar. O botão Run workflow apenas verifica as integrações, sem enviar mensagens.

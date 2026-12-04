@@ -16,35 +16,49 @@ jobs:
       MULTICHAT_WEBHOOK: ${{ secrets.DISCORD_MULTICHAT_WEBHOOK }}
     steps:
       - name: Publicar avisos nos canais configurados
-        shell: python
+        shell: python3 {0}
         run: |
           import json, os, re, urllib.request, urllib.error
           with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as f:
               event = json.load(f)
           release = event.get('release')
-          if not release or release.get('draft'):
-              print('Nenhuma release publicada neste evento. Nenhum aviso enviado.')
+          verify_only = not release
+          if release and release.get('draft'):
+              print('Rascunho: nenhum aviso enviado.')
               raise SystemExit(0)
-          url = release['html_url']
-          if not url.startswith('https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/'):
+          url = release.get('html_url', '') if release else ''
+          if release and not url.startswith('https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/'):
               raise SystemExit('Destino da release inválido.')
-          messages = {
-              'MULTISTREAM_WEBHOOK': '**Anon Multistream ' + release['tag_name'] + ' disponível**\n' + (release.get('body') or '')[:1400] + '\n\nDownload e notas: ' + url,
-              'MULTICHAT_WEBHOOK': '**Multichat integrado · atualização do Anon Multistream ' + release['tag_name'] + '**\nO pacote atualizado inclui os ajustes de chat, eventos e overlays descritos nas notas. Este aviso se refere ao Multichat integrado ao Multistream.\n\nDownload e notas: ' + url
+          targets = {
+              'MULTISTREAM_WEBHOOK': '1578169369022701719',
+              'MULTICHAT_WEBHOOK': '1578169323300724819'
           }
+          messages = {}
+          if release:
+              messages = {
+                  'MULTISTREAM_WEBHOOK': '**Anon Multistream ' + release['tag_name'] + ' disponível**\n' + (release.get('body') or '')[:1400] + '\n\nDownload e notas: ' + url,
+                  'MULTICHAT_WEBHOOK': '**Multichat integrado · atualização do Anon Multistream ' + release['tag_name'] + '**\nO pacote atualizado inclui os ajustes de chat, eventos e overlays descritos nas notas. Este aviso se refere ao Multichat integrado ao Multistream.\n\nDownload e notas: ' + url
+              }
           failed = False
-          for key, message in messages.items():
+          for key, channel_id in targets.items():
               hook = os.environ.get(key, '')
-              if not hook:
-                  print(key + ': integração ainda não configurada; nenhum aviso enviado.')
-                  continue
-              if not re.fullmatch(r'https://discord\.com/api/webhooks/[0-9]+/[A-Za-z0-9_.-]+', hook):
-                  print(key + ': URL de webhook inválida.')
+              if not hook or not re.fullmatch(r'https://discord\.com/api/webhooks/[0-9]+/[A-Za-z0-9_.-]+', hook):
+                  print(key + ': integração ausente ou inválida; credencial omitida.')
                   failed = True
                   continue
-              data = json.dumps({'content': message[:1950], 'allowed_mentions': {'parse': []}}).encode()
-              request = urllib.request.Request(hook, data=data, headers={'Content-Type':'application/json', 'User-Agent':'AnonStudioRelease/1.0'}, method='POST')
               try:
+                  request = urllib.request.Request(hook, headers={'User-Agent':'AnonStudioRelease/1.0'})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      metadata = json.load(response)
+                  if str(metadata.get('channel_id')) != channel_id or str(metadata.get('guild_id')) != '574634752947257364':
+                      print(key + ': destino diferente do canal autorizado; nenhum aviso enviado.')
+                      failed = True
+                      continue
+                  if verify_only:
+                      print(key + ': credencial e canal verificados; nenhuma mensagem publicada.')
+                      continue
+                  data = json.dumps({'content': messages[key][:1950], 'allowed_mentions': {'parse': []}}).encode()
+                  request = urllib.request.Request(hook, data=data, headers={'Content-Type':'application/json', 'User-Agent':'AnonStudioRelease/1.0'}, method='POST')
                   with urllib.request.urlopen(request, timeout=20) as response:
                       print(key + ': aviso enviado.')
               except urllib.error.HTTPError as error:
