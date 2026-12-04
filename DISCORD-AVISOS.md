@@ -1,14 +1,11 @@
 # Avisos de atualização no Discord
 
-O workflow `.github/workflows/discord-release.yml` publica avisos após uma release pública ser publicada. Não anuncia pushes ou conteúdo do repositório privado.
+Este repositório publica avisos **somente no canal anon-multistream**. Uma release do Multistream não deve anunciar uma nova versão do aplicativo Multichat separado.
 
-Configure, em Settings → Secrets and variables → Actions deste repositório, os secrets:
+O workflow `.github/workflows/discord-release.yml` roda após uma release pública ser publicada e usa apenas o secret `DISCORD_MULTISTREAM_WEBHOOK`. Antes de postar, confirma o servidor e o canal autorizados. O botão Run workflow faz somente a verificação da integração, sem publicar mensagens.
 
-- `DISCORD_MULTISTREAM_WEBHOOK`: webhook restrito ao canal Multistream.
-- `DISCORD_MULTICHAT_WEBHOOK`: webhook restrito ao canal Multichat.
+O aplicativo Multichat separado precisa receber as alterações adaptadas no próprio projeto, ter sua própria versão/instalador e um workflow no repositório dele, conectado exclusivamente ao canal anon-multichat. O webhook e o secret de Multichat não são usados pelo workflow deste repositório.
 
-Crie os webhooks em cada canal do Discord com uma conta autorizada. Guarde as URLs apenas nos secrets; não as coloque em commits, issues ou mensagens. Sem um secret configurado, o respectivo canal não recebe mensagens.
+Os avisos não mencionam `@everyone`. URLs de webhook ficam somente nos secrets, nunca em commits, issues ou mensagens.
 
-Os avisos não mencionam `@everyone`. O texto de Multichat deixa claro que a versão é do componente integrado ao Multistream. Versões independentes do Multichat precisam de seu próprio fluxo de release.
-
-A publicação da 0.6.3 ocorreu antes da inclusão deste workflow. Os avisos iniciais foram publicados manualmente nos dois canais. Os dois webhooks e secrets foram configurados em 04/12/2026. Nas próximas releases, o workflow confirma servidor e canal antes de publicar. O botão Run workflow apenas verifica as integrações, sem enviar mensagens.
+Os avisos iniciais da 0.6.3 foram publicados manualmente nos dois canais antes desta correção de escopo. As próximas releases deste repositório serão anunciadas apenas no Multistream.

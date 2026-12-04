@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MULTISTREAM_WEBHOOK: ${{ secrets.DISCORD_MULTISTREAM_WEBHOOK }}
-      MULTICHAT_WEBHOOK: ${{ secrets.DISCORD_MULTICHAT_WEBHOOK }}
     steps:
       - name: Publicar avisos nos canais configurados
         shell: python3 {0}
@@ -31,13 +30,11 @@ jobs:
               raise SystemExit('Destino da release inválido.')
           targets = {
               'MULTISTREAM_WEBHOOK': '1578169369022701719',
-              'MULTICHAT_WEBHOOK': '1578169323300724819'
           }
           messages = {}
           if release:
               messages = {
                   'MULTISTREAM_WEBHOOK': '**Anon Multistream ' + release['tag_name'] + ' disponível**\n' + (release.get('body') or '')[:1400] + '\n\nDownload e notas: ' + url,
-                  'MULTICHAT_WEBHOOK': '**Multichat integrado · atualização do Anon Multistream ' + release['tag_name'] + '**\nO pacote atualizado inclui os ajustes de chat, eventos e overlays descritos nas notas. Este aviso se refere ao Multichat integrado ao Multistream.\n\nDownload e notas: ' + url
               }
           failed = False
           for key, channel_id in targets.items():
