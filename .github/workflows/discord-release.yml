@@ -1,0 +1,57 @@
+name: Avisar Discord sobre release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: discord-release-${{ github.event.release.id || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    env:
+      MULTISTREAM_WEBHOOK: ${{ secrets.DISCORD_MULTISTREAM_WEBHOOK }}
+      MULTICHAT_WEBHOOK: ${{ secrets.DISCORD_MULTICHAT_WEBHOOK }}
+    steps:
+      - name: Publicar avisos nos canais configurados
+        shell: python
+        run: |
+          import json, os, re, urllib.request, urllib.error
+          with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as f:
+              event = json.load(f)
+          release = event.get('release')
+          if not release or release.get('draft'):
+              print('Nenhuma release publicada neste evento. Nenhum aviso enviado.')
+              raise SystemExit(0)
+          url = release['html_url']
+          if not url.startswith('https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/'):
+              raise SystemExit('Destino da release inválido.')
+          messages = {
+              'MULTISTREAM_WEBHOOK': '**Anon Multistream ' + release['tag_name'] + ' disponível**\n' + (release.get('body') or '')[:1400] + '\n\nDownload e notas: ' + url,
+              'MULTICHAT_WEBHOOK': '**Multichat integrado · atualização do Anon Multistream ' + release['tag_name'] + '**\nO pacote atualizado inclui os ajustes de chat, eventos e overlays descritos nas notas. Este aviso se refere ao Multichat integrado ao Multistream.\n\nDownload e notas: ' + url
+          }
+          failed = False
+          for key, message in messages.items():
+              hook = os.environ.get(key, '')
+              if not hook:
+                  print(key + ': integração ainda não configurada; nenhum aviso enviado.')
+                  continue
+              if not re.fullmatch(r'https://discord\.com/api/webhooks/[0-9]+/[A-Za-z0-9_.-]+', hook):
+                  print(key + ': URL de webhook inválida.')
+                  failed = True
+                  continue
+              data = json.dumps({'content': message[:1950], 'allowed_mentions': {'parse': []}}).encode()
+              request = urllib.request.Request(hook, data=data, headers={'Content-Type':'application/json', 'User-Agent':'AnonStudioRelease/1.0'}, method='POST')
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      print(key + ': aviso enviado.')
+              except urllib.error.HTTPError as error:
+                  print(key + ': falha HTTP ' + str(error.code) + '; URL e credencial omitidas.')
+                  failed = True
+              except Exception:
+                  print(key + ': falha de conexão; URL e credencial omitidas.')
+                  failed = True
+          if failed:
+              raise SystemExit(1)

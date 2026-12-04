@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download estável
 
-**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.2/Anon-Multistream-0.6.2-Setup-x64.exe)** · versão **0.6.2** · aproximadamente **278 MB**.
+**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.3/Anon-Multistream-0.6.3-Setup-x64.exe)** · versão **0.6.3** · aproximadamente **278 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.2) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.2/SHA256SUMS-0.6.2.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.3) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.3/SHA256SUMS-0.6.3.txt).
 
 Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -26,16 +26,22 @@ Teste seus dispositivos e conexões antes da live.
 
 Feche o Anon, faça um backup da pasta `data` e execute o novo instalador na mesma pasta da instalação existente. Seus dados são preservados; não é necessário importar novamente uma instalação que já foi migrada.
 
-Para migrar uma versão portátil antiga, marque a opção de importação no instalador e selecione a pasta antiga do aplicativo, que contém `server.js` e `data`. A origem não é alterada. Se o destino já tiver dados, eles recebem backup antes da substituição. Caches temporários são ignorados, com suporte a caminhos longos.
+Quando o destino ainda não contém dados, uma instalação anterior registrada pode ser migrada automaticamente. Para migrar uma versão portátil antiga, marque a opção de importação no instalador e selecione a pasta antiga do aplicativo, que contém `server.js` e `data`. A origem não é alterada. Se o destino já tiver dados, eles recebem backup antes da substituição. Caches temporários são ignorados, com suporte a caminhos longos.
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
 
-## Novidades da 0.6.2
+## Novidades da 0.6.3
 
-- Filtros de leitura e bots/usuários na área de TTS, sempre expostos, sem submenu.
-- Horário, plataforma e avatar configuráveis nos painéis de chat e eventos.
-- Renderizador original de eventos restaurado, sem a alteração extra de avatar. O painel vazio relatado ainda requer conferência visual no ambiente afetado.
-- Sintaxe, preferências compartilhadas e recebimento de evento sintético verificados; dados preservados no teste isolado do instalador.
+- Modelos de alertas por evento: aparência, imagem/GIF, som, duração, teste e importação/exportação de pacotes. Logos e pacotes pessoais não acompanham o instalador.
+- Controle de repetição de presentes e compartilhamentos, com fila e intervalos configuráveis.
+- Áudio dos alertas agrupado por nome, com Pix separado e opção de reativar captura após desligar todas as fontes.
+- Tipografia independente para Chat, Eventos e Chat overlay; personalização desligada por padrão.
+- Cabeçalho adaptado ao vertical, textos centralizados, botão da live compacto e mais espaço para participantes do Discord.
+- Correções de reinício dos distribuidores, chat do YouTube com cabeçalhos maiores e badge AO VIVO do Instagram.
+- Canvases no painel, importação de cenas verticais legadas por dimensões e aplicação de áudio global sem reiniciar vídeo.
+- Configurações preservadas nas atualizações. Quando o destino não possui dados, o instalador pode copiar automaticamente a instalação anterior detectada.
+
+Compilação pública, bloqueio de flags experimentais antigas, testes de lógica e instalador isolado verificados. Os modelos de alerta ainda requerem conferência visual e de áudio no uso real. O JSON original do beta tester para Aitum não estava disponível; a compatibilidade foi implementada por dimensões. Benchmark da gameplay ainda não está implementado, sem garantia de impacto zero no FPS do jogo.
 
 ### Ajustes da 0.6.1
 
