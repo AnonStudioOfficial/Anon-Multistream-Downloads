@@ -12,6 +12,11 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
+
+## Versão de testes 0.6.5-beta.1
+
+[Baixar e consultar a beta](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.5-beta.1): correções de login e troca de conta, link para iniciar autorização em outro navegador e prévia de configuração do teclado auxiliar. **O numérico ainda não executa ações nem bloqueia teclas no jogo.** Google/Kick ainda dependem de credenciais locais previamente configuradas. A 0.6.4 permanece estável.
+
 ## Instalar
 
 1. Execute o instalador e siga as instruções.
