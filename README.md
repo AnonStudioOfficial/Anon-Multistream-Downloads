@@ -6,9 +6,9 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download estável
 
-**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.3/Anon-Multistream-0.6.3-Setup-x64.exe)** · versão **0.6.3** · aproximadamente **278 MB**.
+**[Baixar Anon Multistream para Windows x64](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.4/Anon-Multistream-0.6.4-Setup-x64.exe)** · versão **0.6.4** · aproximadamente **278 MB**.
 
-[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.3) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.3/SHA256SUMS-0.6.3.txt).
+[Notas da versão e arquivos](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/tag/v0.6.4) · [SHA-256](https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.4/SHA256SUMS-0.6.4.txt).
 
 Baixe **Setup-x64.exe**. Os arquivos automáticos “Source code” não são o aplicativo.
 
@@ -29,6 +29,19 @@ Feche o Anon, faça um backup da pasta `data` e execute o novo instalador na mes
 Quando o destino ainda não contém dados, uma instalação anterior registrada pode ser migrada automaticamente. Para migrar uma versão portátil antiga, marque a opção de importação no instalador e selecione a pasta antiga do aplicativo, que contém `server.js` e `data`. A origem não é alterada. Se o destino já tiver dados, eles recebem backup antes da substituição. Caches temporários são ignorados, com suporte a caminhos longos.
 
 Credenciais protegidas pelo Windows podem exigir novo login em outro usuário ou computador. Mídias externas continuam dependendo dos caminhos originais.
+
+## Novidades da 0.6.4
+
+- Login Twitch no navegador com PKCE e conta conectada identificada.
+- YouTube com seleção de sinal horizontal/vertical e importação local de credenciais Google.
+- Kick com login no navegador e configuração local de credenciais.
+- Destinos de mesma chave e formato reaproveitados, preservando qualidade e principal.
+- Cancelamento de autorizações e diagnóstico de erros de login.
+- [Termos de Uso](https://anonstudioofficial.github.io/Anon-Multistream-Downloads/termos.html) e [Política de Privacidade](https://anonstudioofficial.github.io/Anon-Multistream-Downloads/privacidade.html) publicados.
+
+**Disponibilidade dos logins:** Twitch inclui um Client ID público. Google e Kick ainda requerem configuração avançada de credenciais locais; nenhum segredo acompanha o instalador. A liberação geral do login Google depende da configuração e verificação do projeto. Contas e cenas existentes são preservadas ao atualizar. Instagram, TikTok e Restream mantêm os métodos manuais.
+
+Validação: 33 testes automatizados selecionados, compilação pública, bloqueio de flags experimentais antigas e instalador isolado com migração, backup, atualização e desinstalação preservando dados. O usuário validou Twitch, YouTube (horizontal/vertical) e Kick na instalação de testes; acesso universal para terceiros ainda não foi validado.
 
 ## Novidades da 0.6.3
 
@@ -94,3 +107,9 @@ O instalador não contém contas, chaves, cookies ou cenas pessoais. Após o uso
 ## Reportar problemas
 
 Abra uma Issue com a versão, os passos para reproduzir e o comportamento esperado. Não envie credenciais, cookies, chaves de transmissão, URLs pareadas nem sua pasta de dados.
+
+## Documentos oficiais e contato
+
+[Site oficial](https://anonstudioofficial.github.io/Anon-Multistream-Downloads/) · [Termos de Uso](https://anonstudioofficial.github.io/Anon-Multistream-Downloads/termos.html) · [Privacidade](https://anonstudioofficial.github.io/Anon-Multistream-Downloads/privacidade.html)
+
+Responsável: Qualidade Limitada — equipe Anon Studio. Contato: tugavb@outlook.com.

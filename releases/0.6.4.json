@@ -1,0 +1,8 @@
+{
+  "version": "0.6.4",
+  "installer": "https://github.com/AnonStudioOfficial/Anon-Multistream-Downloads/releases/download/v0.6.4/Anon-Multistream-0.6.4-Setup-x64.exe",
+  "bytes": 277452053,
+  "sha256": "679601afac08e5ab00b5f47303f1c5fdf0bc77fa7d3340c1778cd1a646eb36c9",
+  "experimentalAudioAvailable": false,
+  "confidentialCredentialsIncluded": false
+}
